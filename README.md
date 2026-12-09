@@ -11,17 +11,24 @@ negocio propia.
 
 ## Instalación
 
-Coloca este proyecto como `apps/erpnext_custom` dentro de tu Bench. Desde el
-directorio del Bench, ejecuta:
+El nombre técnico de la aplicación es `erpnext_custom` (con guion bajo), igual
+que el paquete Python. No uses `erpnext-custom` (con guion medio), que puede
+ser el nombre del repositorio, porque Frappe intenta importar ese valor como un
+módulo.
+
+Coloca este proyecto como `apps/erpnext_custom` dentro de tu Bench y asegúrate
+de que esté instalado/preparado en ese Bench. Desde el directorio del Bench,
+ejecuta:
 
 ```bash
 bench setup requirements
-bench --site <tu-sitio> install-app erpnext_custom
-bench --site <tu-sitio> migrate
+bench --site ecf.gutitravel.com.do install-app erpnext_custom
+bench --site ecf.gutitravel.com.do migrate
 ```
 
-Reemplaza `<tu-sitio>` por el nombre del sitio configurado en Bench. En un
-entorno de desarrollo, inicia o reinicia Bench después de instalar la app.
+Para otro sitio, reemplaza `ecf.gutitravel.com.do` por el nombre configurado en
+Bench. En un entorno de desarrollo, inicia o reinicia Bench después de instalar
+la app.
 
 ## Personalización
 
@@ -30,5 +37,14 @@ entorno de desarrollo, inicia o reinicia Bench después de instalar la app.
 - Mantén las personalizaciones en esta app para que sean versionables y no se
   pierdan al actualizar Frappe o ERPNext.
 
-Esta base no aplica cambios funcionales a documentos de ERPNext por defecto;
-las reglas de negocio concretas deben definirse según las necesidades del sitio.
+## Existencias en artículos
+
+La app agrega al DocType `Item` el campo de solo lectura `Cantidad disponible`.
+Muestra la suma de `Bin.actual_qty` en todos los almacenes, es decir, la
+existencia física actual y no la cantidad proyectada. La app sincroniza el
+valor guardado al instalarse o migrarse y después de confirmar movimientos de
+inventario. La ficha y la lista de artículos se actualizan en tiempo real cuando
+se envían o cancelan los documentos de inventario compatibles con ERPNext.
+El listado también muestra el campo de solo lectura `Precio de venta`, calculado
+desde la lista de precios de venta predeterminada y actualizado al cambiar sus
+precios o la lista configurada.

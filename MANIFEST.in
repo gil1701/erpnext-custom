@@ -1,3 +1,4 @@
 include README.md
 include erpnext_custom/modules.txt
 include erpnext_custom/patches.txt
+recursive-include erpnext_custom/public *

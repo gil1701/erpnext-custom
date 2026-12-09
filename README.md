@@ -58,3 +58,22 @@ se envían o cancelan los documentos de inventario compatibles con ERPNext.
 El listado también muestra el campo de solo lectura `Precio de venta`, calculado
 desde la lista de precios de venta predeterminada y actualizado al cambiar sus
 precios o la lista configurada.
+
+## Consulta de partidas arancelarias
+
+En la ficha de `Item`, el botón **Consultar partida DGA** busca por código
+arancelario o descripción en [SIREVUCE](https://sirevuce.aduanas.gob.do/Home/Report).
+El campo `Material o composición para búsqueda` permite guardar datos técnicos
+que ayuden a formular la consulta. La búsqueda devuelve coincidencias para que
+el usuario elija la que corresponda al material, composición y uso del producto;
+al seleccionar una, muestra y carga en el formulario el gravamen, ITBIS, ISC
+específico e ISC ad valorem publicados por la DGA. Guarda el artículo para
+persistir los datos.
+
+Las tasas se guardan tal como las publica SIREVUCE, sin estimar un total ni
+interpretar los importes de ISC específico como porcentajes. La consulta de la
+DGA es informativa y no sustituye una resolución anticipada vinculante de
+clasificación ni la confirmación de un agente aduanal. Si el servidor de Frappe
+no puede acceder al portal SIREVUCE por HTTPS, el diálogo ofrece un enlace a la
+consulta oficial y permite transcribir los valores tras confirmarlos allí. La
+captura manual queda identificada como no verificada por el servidor.

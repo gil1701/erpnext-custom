@@ -43,6 +43,9 @@ def setup_custom_fields():
         },
         update=True,
     )
+    from erpnext_custom.tariff import setup_tariff_custom_fields
+
+    setup_tariff_custom_fields()
     frappe.clear_cache(doctype="Item")
     frappe.enqueue(
         "erpnext_custom.stock.backfill_item_available_qty",

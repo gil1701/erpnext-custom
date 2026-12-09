@@ -51,6 +51,13 @@ def setup_custom_fields():
     )
 
 
+def after_install():
+    setup_custom_fields()
+    from frappe.utils.scheduler import enable_scheduler
+
+    enable_scheduler()
+
+
 def _get_item_available_qty(item_code):
     if not item_code:
         return 0.0

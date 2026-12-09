@@ -30,6 +30,16 @@ Para otro sitio, reemplaza `ecf.gutitravel.com.do` por el nombre configurado en
 Bench. En un entorno de desarrollo, inicia o reinicia Bench después de instalar
 la app.
 
+Al instalar `erpnext_custom` en un sitio existente, el hook de instalación
+habilita su scheduler. Si creas un sitio nuevo con `bench new-site`, Bench
+restaura al finalizar el estado inicial del scheduler (deshabilitado); después
+de que termine ese comando, habilítalo y compruébalo con:
+
+```bash
+bench --site <sitio> scheduler enable
+bench --site <sitio> scheduler status
+```
+
 ## Personalización
 
 - Registra eventos de documentos y otros hooks en `erpnext_custom/hooks.py`.

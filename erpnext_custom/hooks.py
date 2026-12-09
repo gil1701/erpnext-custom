@@ -5,7 +5,7 @@ app_description = "Personalizaciones de ERPNext mantenidas fuera del núcleo"
 app_email = "admin@example.com"
 app_license = "MIT"
 
-after_install = "erpnext_custom.stock.setup_custom_fields"
+after_install = "erpnext_custom.stock.after_install"
 after_migrate = "erpnext_custom.stock.setup_custom_fields"
 
 doctype_js = {"Item": "public/js/item.js"}

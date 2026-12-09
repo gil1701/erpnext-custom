@@ -1,0 +1,6 @@
+app_name = "erpnext_custom"
+app_title = "ERPNext Custom"
+app_publisher = "ERPNext Custom"
+app_description = "Personalizaciones de ERPNext mantenidas fuera del núcleo"
+app_email = "admin@example.com"
+app_license = "MIT"
